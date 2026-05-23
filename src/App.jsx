@@ -175,6 +175,36 @@ const gallery = [
   },
 ]
 
+const testimonials = [
+  {
+    role: 'NHS Nurse',
+    shift: 'Night shifts',
+    image: '/workers/nurse.png',
+    alt: 'NHS nurse testimonial photo',
+    quote:
+      'On back-to-back night shifts I used to skip meals or grab whatever was nearest. PlateMate helps me plan quick options that actually fit my rota and energy dips.',
+    tone: 'left',
+  },
+  {
+    role: 'Firefighter',
+    shift: '24-hour watch',
+    image: '/workers/firefighter.png',
+    alt: 'Firefighter testimonial photo',
+    quote:
+      'Call-outs can wreck your routine. PlateMate keeps my meals simple, tracks hydration, and gives me fast reminders that are realistic when the day changes suddenly.',
+    tone: 'right',
+  },
+  {
+    role: 'Paramedic',
+    shift: 'Rotating shifts',
+    image: '/workers/paramedic.png',
+    alt: 'Paramedic testimonial photo',
+    quote:
+      'I wanted coaching that understood unpredictable breaks. The insight prompts feel practical, not preachy, and I can make better choices even on the busiest days.',
+    tone: 'left',
+  },
+]
+
 export default function App() {
   const [activeFeature, setActiveFeature] = useState(null)
   const [activeInsight, setActiveInsight] = useState(0)
@@ -408,6 +438,47 @@ export default function App() {
         </section>
 
         <section className="animate-fade-up pb-20 [animation-delay:0.58s] lg:pb-24">
+          <h2 className="font-display text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+            What shift workers say
+          </h2>
+          <p className="mt-4 max-w-3xl text-base leading-8 text-slate-300 sm:text-lg">
+            Real voices from frontline routines where time, energy, and consistency are hard to control.
+          </p>
+          <div className="mt-8 grid gap-5 lg:grid-cols-3">
+            {testimonials.map((testimonial, idx) => (
+              <article
+                key={testimonial.role}
+                className="animate-fade-up rounded-[1.5rem] border border-cyan-200/15 bg-white/[0.05] p-5 backdrop-blur-2xl transition duration-300 hover:border-cyan-200/30 hover:shadow-[0_0_26px_rgba(51,226,255,0.12)]"
+                style={{ animationDelay: `${0.62 + idx * 0.07}s` }}
+              >
+                <div className={`testimonial-speaker ${testimonial.tone === 'right' ? 'testimonial-speaker-right' : 'testimonial-speaker-left'}`}>
+                  <div className="testimonial-photo-slot flex shrink-0 items-center justify-center text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-cyan-100/90">
+                    {testimonial.image ? (
+                      <img
+                        src={testimonial.image}
+                        alt={testimonial.alt}
+                        className="h-full w-full rounded-[1.1rem] object-cover"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <span className="testimonial-photo-slot-label">Photo</span>
+                    )}
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold tracking-[0.03em] text-cyan-100">{testimonial.role}</p>
+                    <p className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-400">{testimonial.shift}</p>
+                  </div>
+                </div>
+
+                <div className={`testimonial-quote-bubble mt-4 ${testimonial.tone === 'right' ? 'bubble-tail-right' : 'bubble-tail-left'}`}>
+                  <p className="text-sm leading-7 text-slate-200">"{testimonial.quote}"</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="animate-fade-up pb-20 [animation-delay:0.66s] lg:pb-24">
           <div className="rounded-[2rem] border border-white/10 bg-white/[0.06] p-8 backdrop-blur-2xl transition duration-300 hover:border-emerald-200/25 sm:p-10">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-200/80">
               Creator Story
