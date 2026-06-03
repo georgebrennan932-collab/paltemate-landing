@@ -205,7 +205,7 @@ const testimonials = [
   },
 ]
 
-export default function App() {
+function PlateMateLandingPage() {
   const [activeFeature, setActiveFeature] = useState(null)
   const [activeInsight, setActiveInsight] = useState(0)
   const [isCoachPulsing, setIsCoachPulsing] = useState(false)
@@ -513,4 +513,97 @@ export default function App() {
       </div>
     </main>
   )
+}
+
+function NightPalPrivacyPolicyPage() {
+  return (
+    <main className="policy-page-shell">
+      <div className="policy-ambient policy-ambient-left" aria-hidden="true" />
+      <div className="policy-ambient policy-ambient-right" aria-hidden="true" />
+
+      <div className="policy-wrap">
+        <section className="policy-hero animate-fade-up">
+          <p className="policy-kicker">NightPal Privacy Policy</p>
+          <h1>Privacy Policy for NightPal</h1>
+          <p className="policy-subtitle">
+            This Privacy Policy explains how NightPal collects, uses, and protects personal information when you use the app. It is intended to support clear user disclosure and Google Play Store submission requirements.
+          </p>
+          <div className="policy-meta-row">
+            <span className="policy-meta-pill">Last updated: June 3, 2026</span>
+            <span className="policy-meta-pill">Contact: hello@platemateapp.online</span>
+          </div>
+        </section>
+
+        <section className="policy-card animate-fade-up" style={{ animationDelay: '0.08s' }}>
+          <h2>1. Overview</h2>
+          <p>
+            NightPal is designed to support personal safety features during emergencies. The app is not a replacement for emergency services. If you are in immediate danger or require urgent medical, police, or fire assistance, contact your local emergency services directly.
+          </p>
+        </section>
+
+        <section className="policy-card animate-fade-up" style={{ animationDelay: '0.14s' }}>
+          <h2>2. Information We Access</h2>
+          <p>NightPal accesses limited personal data only to provide its emergency assistance features.</p>
+          <ul className="policy-list">
+            <li>Location data is collected only when the user activates emergency features.</li>
+            <li>NightPal accesses trusted contacts selected by the user.</li>
+            <li>NightPal may send SMS messages to trusted contacts during an emergency alert.</li>
+          </ul>
+        </section>
+
+        <section className="policy-card animate-fade-up" style={{ animationDelay: '0.2s' }}>
+          <h2>3. How Information Is Used</h2>
+          <p>NightPal uses the information described above solely to operate core safety functionality.</p>
+          <ul className="policy-list">
+            <li>Location data is used only to provide emergency assistance features.</li>
+            <li>Trusted contact information is used so the user can alert selected people during an emergency event.</li>
+            <li>SMS functionality is used only to deliver emergency-related alerts initiated by the user or the app’s emergency workflow.</li>
+          </ul>
+        </section>
+
+        <section className="policy-card animate-fade-up" style={{ animationDelay: '0.26s' }}>
+          <h2>4. Data Sharing and Sales</h2>
+          <p>
+            NightPal does not sell personal information. Personal data is not used for unrelated advertising purposes. Any information accessed by the app is used only as necessary to provide the app’s emergency and safety features.
+          </p>
+        </section>
+
+        <section className="policy-card animate-fade-up" style={{ animationDelay: '0.32s' }}>
+          <h2>5. User Choice and Control</h2>
+          <ul className="policy-list">
+            <li>Users can remove trusted contacts at any time within the app.</li>
+            <li>Users can uninstall the app at any time.</li>
+            <li>Users control whether to configure and use the app’s emergency-related permissions and features.</li>
+          </ul>
+        </section>
+
+        <section className="policy-card animate-fade-up" style={{ animationDelay: '0.38s' }}>
+          <h2>6. Data Retention and Security</h2>
+          <p>
+            NightPal is designed to minimize data use and access only the information required for emergency assistance features. Reasonable steps are taken to protect user information and limit access to what is necessary for app functionality.
+          </p>
+        </section>
+
+        <section className="policy-card animate-fade-up" style={{ animationDelay: '0.44s' }}>
+          <h2>7. Contact</h2>
+          <p>
+            If you have questions about this Privacy Policy or NightPal’s data handling practices, contact:
+          </p>
+          <p className="policy-contact-line">
+            <a href="mailto:hello@platemateapp.online">hello@platemateapp.online</a>
+          </p>
+        </section>
+      </div>
+    </main>
+  )
+}
+
+export default function App() {
+  const normalizedPath = window.location.pathname.replace(/\/$/, '') || '/'
+
+  if (normalizedPath === '/nightpal-privacy-policy') {
+    return <NightPalPrivacyPolicyPage />
+  }
+
+  return <PlateMateLandingPage />
 }
