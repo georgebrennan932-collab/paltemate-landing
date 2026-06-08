@@ -510,6 +510,26 @@ function PlateMateLandingPage() {
             </a>
           </div>
         </section>
+
+        <footer className="animate-fade-up border-t border-white/10 pb-6 pt-8 text-sm text-slate-400 [animation-delay:0.72s]">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+            <p>© {new Date().getFullYear()} PlateMate</p>
+            <div className="flex items-center gap-5">
+              <a
+                href="/nightpal-privacy-policy"
+                className="transition hover:text-cyan-100"
+              >
+                Privacy Policy
+              </a>
+              <a
+                href="/delete-account"
+                className="font-semibold text-cyan-100 transition hover:text-cyan-200"
+              >
+                Delete Account
+              </a>
+            </div>
+          </div>
+        </footer>
       </div>
     </main>
   )
