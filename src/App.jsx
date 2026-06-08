@@ -618,8 +618,61 @@ function NightPalPrivacyPolicyPage() {
   )
 }
 
+function DeleteAccountPage() {
+  return (
+    <main className="policy-page-shell">
+      <div className="policy-ambient policy-ambient-left" aria-hidden="true" />
+      <div className="policy-ambient policy-ambient-right" aria-hidden="true" />
+
+      <div className="policy-wrap">
+        <section className="policy-hero animate-fade-up">
+          <p className="policy-kicker">PlateMate Account Support</p>
+          <h1>Delete Your PlateMate Account</h1>
+          <p className="policy-subtitle">
+            If you would like your PlateMate account and associated data deleted, please email:
+          </p>
+          <div className="policy-meta-row">
+            <span className="policy-meta-pill">
+              <a href="mailto:hello@platemateapp.online?subject=Account%20Deletion%20Request">hello@platemateapp.online</a>
+            </span>
+            <span className="policy-meta-pill">Email subject: Account Deletion Request</span>
+            <span className="policy-meta-pill">Include the email address linked to your PlateMate account</span>
+          </div>
+        </section>
+
+        <section className="policy-card animate-fade-up" style={{ animationDelay: '0.08s' }}>
+          <h2>Data We Delete When Applicable</h2>
+          <p>
+            When we receive your request, we will verify the account and delete the following where applicable:
+          </p>
+          <ul className="policy-list">
+            <li>Your account</li>
+            <li>Profile information</li>
+            <li>Food diary entries</li>
+            <li>Weight records</li>
+            <li>Meal plans</li>
+            <li>User-generated app data associated with your account</li>
+          </ul>
+        </section>
+
+        <section className="policy-card animate-fade-up" style={{ animationDelay: '0.14s' }}>
+          <h2>Important Information</h2>
+          <p>
+            Some information may be retained where required by law, fraud prevention, security, or legitimate business purposes.
+          </p>
+          <p>Account deletion requests will normally be processed within 30 days.</p>
+        </section>
+      </div>
+    </main>
+  )
+}
+
 export default function App() {
   const normalizedPath = window.location.pathname.replace(/\/$/, '') || '/'
+
+  if (normalizedPath === '/delete-account') {
+    return <DeleteAccountPage />
+  }
 
   if (normalizedPath === '/nightpal-privacy-policy') {
     return <NightPalPrivacyPolicyPage />
